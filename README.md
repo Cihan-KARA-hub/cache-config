@@ -10,26 +10,38 @@
    ### First Level Cache :
      
        - Her session için bir cacheleme yapar ama diğer sessionlar bunu göremez.
+       
        Hibernates kullanıyorsanız default olarak bu vardır. Session bittiğinde  cache ölür.
+       
        Single Transaction scope kullanılmalı.
         ---
    ### Second Level Cache :
      
        - Second Level Cache, oturumlar arasında paylaşılan bir önbellektir.
+       
            Session Factory içerisinde yer alır. Daha global bir yapıdadır.
+           
           Yani birden fazla oturum (session) arasında veriler paylaşılarak,
+          
           aynı veri birden fazla oturum tarafından kullanılabilir.
+          
           Bu sayede, oturumlar kapandıktan sonra bile aynı veri sorgulandığında 
+          
           veritabanına gitmek yerine cache’den alınır. Hibernate kullanıyorsanız
+          
           bu özelliği aktif hale getirebilirsiniz.
           ---
          
    ### Distributed Cache (Redis) :
      
         - Distributed Cache yönteminde, Cache dataları uygulamanın ayağa kalktığı 
-        host işletim sisteminin ram belleğinde tutulmaz.
+        
+           host işletim sisteminin ram belleğinde tutulmaz.
+        
            Bu yöntemde cache dataları ayrı bir cache service inde
+           
            tutulur.Tek dezavatajı in-memory cache yöntemine göre daha yavaştır.
+
            
         - Serilize olmasına dikkat edilmeli. Bunun için Dto nesneleri  kullanılabilir.
         ---
